@@ -49,6 +49,7 @@ class ContactForm extends Model
      */
     public function contact($email)
     {
+        
         if ($this->validate()) {
             Yii::$app->mailer->compose()
                 ->setTo($email)
