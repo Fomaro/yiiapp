@@ -37,7 +37,7 @@ public function rules()
     return [
         [['title', 'description', 'date', 'price', 'category_id'], 'required'],
         [['description'], 'string'],
-        [['imageFile'], 'file', 'extensions' => 'png, jpg, jpeg, webp', 'skipOnEmpty' => true, 'checkExtensionByMimeType' => false],
+        [['image'], 'url'],
         [['date'], 'safe'],
         [['price', 'category_id'], 'integer'],
         [['title'], 'string', 'max' => 255],
@@ -73,6 +73,7 @@ public function rules()
             'date' => 'Date',
             'price' => 'Price',
             'category_id' => 'Category ID',
+
         ];
     }
 

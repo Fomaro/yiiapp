@@ -1,3 +1,4 @@
+
 <?php
 
 use app\models\Course;
@@ -27,22 +28,28 @@ $this->params['breadcrumbs'][] = $this->title;
         'dataProvider' => $dataProvider,
         'filterModel' => $searchModel,
         'columns' => [
+            ['class' => 'yii\grid\SerialColumn'],
+
             'id',
             'title',
-            'description:text',
+            'description:ntext',
+            'date',
+            'price',
+            //'category_id',
             [
                 'attribute' => 'image',
                 'format' => 'html',
-                'value' => function($model) {
+                'value' => function ($model) {
                     return $model->image
-                    ? Html::img('/' . $model->image, ['width' => '100px'])
-                    : '(no image)';
-                },
+                    ? '<img src="' . $model->image . '" style="max-width:70px; border-radius:6px;">'
+                    : '<span dtyle="color:#888;">No Image</span>';
+                }
             ],
-            'price',
-            ['class' => 'yii\grid\ActionColumn'],
         ],
     ]); ?>
 
 
 </div>
+
+
+

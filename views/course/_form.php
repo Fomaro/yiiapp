@@ -1,7 +1,7 @@
 <?php
 
 use yii\helpers\Html;
-use yii\widgets\ActiveForm;
+use yii\widgets\ActiveForm; // ДОБАВЬ ЭТУ СТРОКУ
 
 /** @var yii\web\View $this */
 /** @var app\models\Course $model */
@@ -22,11 +22,11 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'category_id')->textInput() ?>
 
-    <?= $form->field($model, 'imageFile')->fileInput() ?>
+    <?php if ($model->image): ?>
+        <p><img src="<?= $model->image ?>" style="max-width: 200px;"></p>
+    <?php endif; ?>
     
-    <?php if($model->image): ?>
-        <img src="/<?=$model->image ?>"wildth="150>
-<?php endif; ?>
+    <?= $form->field($model, 'image')->textInput(['placeholder'=> 'Вставьте сюда ссылку']) ?>
 
     <div class="form-group">
         <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>

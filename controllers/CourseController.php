@@ -4,11 +4,9 @@ namespace app\controllers;
 
 use app\models\Course;
 use app\models\CourseSearch;
-use yii\web\UploadedFile;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
-use Yii;
 
 /**
  * CourseController implements the CRUD actions for Course model.
@@ -71,20 +69,19 @@ class CourseController extends Controller
     {
         $model = new Course();
 
-        if ($model->load(Yii::$app->request->post())){
-            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
-
-            if($model->validate()){
-                if ($model->uploadImage()){
-                    $model->save(false);
-                return $this->redirect(['view', 'id' => $model->id]);}
+        if ($this->request->isPost) {
+            if ($model->load($this->request->post()) && $model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
             }
+        } else {
+            $model->loadDefaultValues();
         }
 
         return $this->render('create', [
             'model' => $model,
         ]);
     }
+
     /**
      * Updates an existing Course model.
      * If update is successful, the browser will be redirected to the 'view' page.
@@ -96,16 +93,10 @@ class CourseController extends Controller
     {
         $model = $this->findModel($id);
 
-        if($model->load(Yii::$app->request->post())){
-            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
-
-            if($model->validate()){
-                if ($model->uploadImage()){
-                    $model->save(false);
-                return $this->redirect(['view', 'id' => $model->id]);}
-            }
+        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+            return $this->redirect(['view', 'id' => $model->id]);
         }
-        
+
         return $this->render('update', [
             'model' => $model,
         ]);
