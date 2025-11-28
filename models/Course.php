@@ -19,8 +19,6 @@ use Yii;
  */
 class Course extends \yii\db\ActiveRecord
 {
-    public $imageFile;
-
     /**
      * {@inheritdoc}
      */
@@ -47,16 +45,7 @@ public function rules()
 
     public function uploadImage()
     {
-        if($this->imageFile){
-            $path = 'uploads/course/' . time() . '_' . $this->imageFile->baseName . '.'
-            . $this->imageFile->extension;
 
-            if($this->imageFile->saveAs($path)){
-                $this->image = $path;
-                return true;
-            }
-            return false;
-        }
     }
 
 
